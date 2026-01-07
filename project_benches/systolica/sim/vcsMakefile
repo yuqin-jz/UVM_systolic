@@ -1,0 +1,90 @@
+#CXXFLAGS = -DHLS_CATAPULT -DCONNECTIONS_ACCURATE_SIM -DSC_INCLUDE_DYNAMIC_PROCESSES -DSC_DISABLE_API_VERSION_CHECK
+CXXFLAGS = -MMD -MP -Wall -Wno-unused -Wno-unknown-pragmas -std=c++11 -DHLS_CATAPULT -DCONNECTIONS_ACCURATE_SIM -DSC_INCLUDE_DYNAMIC_PROCESSES -DSC_DISABLE_API_VERSION_CHECK
+# ======== 用户配置 ========
+TESTNAME       ?= systolica_largeM_test
+TEST_SEED      ?= 12345
+TEST_VERBOSITY ?= UVM_MEDIUM
+
+RTL      := ../rtl/systolica.sv
+TOP      := ../testbench/top.sv
+
+DW_TOP ?= 4
+USE_SC ?= 1
+SIM_DEFS += +define+DW_TOP=$(DW_TOP)
+ifeq ($(USE_SC),1)
+  SIM_DEFS += +define+USE_SC
+endif
+
+export SYSTOLICA_HOME ?= $(PWD)/../../..
+
+# ======== systolica_pkg / env_pkg 源文件 ========
+SYSTOLICA_PKG_DIR   := $(SYSTOLICA_HOME)/verification_ip/interface_packages/systolica_pkg
+SYSTOLICA_ENV_DIR   := $(SYSTOLICA_HOME)/verification_ip/environment_packages/systolica_env_pkg
+
+SYSTOLICA_IF_SV     := $(SYSTOLICA_PKG_DIR)/src/systolica_if.sv
+SYSTOLICA_DPI_SV    := $(SYSTOLICA_PKG_DIR)/dpi_pkg.sv
+SYSTOLICA_CFG_SV    := $(SYSTOLICA_PKG_DIR)/systolica_cfg_pkg.sv   # ⭐ 请确认这个文件确实存在
+SYSTOLICA_PKG_SV    := $(SYSTOLICA_PKG_DIR)/systolica_pkg.sv
+
+SYSTOLICA_ENV_DEF_SVH := $(SYSTOLICA_ENV_DIR)/systolica_def.svh
+SYSTOLICA_ENV_CFG_SVH := $(SYSTOLICA_ENV_DIR)/systolica_cfg_pkg.svh
+SYSTOLICA_ENV_PKG_SV  := $(SYSTOLICA_ENV_DIR)/systolica_env_pkg.svh  # env_pkg 的包文件
+INCLUDES = -I. -I$(SYSTEMC_HOME)/include -I$(BOOST_HOME)/include -I$(CATAPULT_HOME)/Mgc_home/shared/include -I$(MATCHLIB_HOME)/cmod/include -I$(VCS_HOME)/include/systemc233 
+LIBS = -L. -L$(SYSTEMC_HOME)/lib-linux64 -L$(ECE720_HOME)/2024.01/lib64 -lstdc++ -lsystemc -lm -lpthread -Wl,-rpath,$(ECE720_HOME)/2024.01/lib64
+
+#INCLUDES = -I$(VCS_HOME)/include/systemc233 -I$(CATAPULT_HOME)/Mgc_home/shared/include -I$(MATCHLIB_HOME)/cmod/include
+# SystemC / DPI C++ 源文件
+SYSTOLICA_REF_M := $(SYSTOLICA_ENV_DIR)/systolica_refmodel
+SC_DPI_SRC := $(SYSTOLICA_REF_M)/sa_model_dpi.cpp
+
+VCS  := vcs -full64 \
+            -sverilog \
+            -timescale=1ns/1ps \
+            -debug_access+all \
+	    $(SIM_DEFS)\
+	    -kdb\
+            -ntb_opts uvm \
+            +v2k \
+            -sysc \
+	    -CFLAGS  "$(CXXFLAGS) $(INCLUDES)" \
+            -LDFLAGS "$(LIBS)"
+            #-CFLAGS  "-I$(SYSTEMC_HOME)/include" \
+            #-LDFLAGS "-L$(SYSTEMC_HOME)/lib-linux64 -lsystemc"
+
+# ======== 目标 ========
+
+all: simv
+
+simv: $(RTL) $(TOP) $(SC_DPI_SRC)
+	$(VCS) \
+	  +incdir+$(SYSTOLICA_PKG_DIR) \
+	  +incdir+$(SYSTOLICA_PKG_DIR)/src \
+	  +incdir+$(SYSTOLICA_ENV_DIR) \
+	  +incdir+../rtl \
+	  +incdir+../testbench \
+	  $(SYSTOLICA_IF_SV) \
+	  $(SYSTOLICA_DPI_SV) \
+	  $(SYSTOLICA_ENV_DEF_SVH) \
+	  $(SYSTOLICA_ENV_CFG_SVH) \
+	  $(SYSTOLICA_PKG_SV) \
+	  $(SYSTOLICA_ENV_PKG_SV) \
+	  $(RTL) \
+	  $(TOP) \
+	  $(SC_DPI_SRC) \
+	  -top top\
+	  -l comp_vcs.log
+
+run:
+	./simv \
+	  +UVM_TESTNAME=$(TESTNAME) \
+	  +UVM_VERBOSITY=$(TEST_VERBOSITY) \
+	  +ntb_random_seed=$(TEST_SEED) \
+	   >  $(TESTNAME)_$(TEST_SEED).log 2>&1
+	  #|tee $(TESTNAME)_$(TEST_SEED).log
+
+nvhls_pch.h.gch: $(SYSTOLICA_REF_M)/nvhls_pch.h
+	$(CXX) -o nvhls_pch.h.gch $(CXXFLAGS) $(INCLUDES) -x c++-header -c nvhls_pch.h
+
+clean:
+	rm -rf simv simv.daidir csrc *.vpd *.log ucli.key DVEfiles
+

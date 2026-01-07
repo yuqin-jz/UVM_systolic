@@ -1,0 +1,292 @@
+# vsim -c -L mtiUvm optimized_debug_top_tb -coverage -l subsys_base_test_12345.log -sv_seed 12345 "+UVM_TESTNAME=subsys_base_test" "+UVM_VERBOSITY=UVM_DEBUG" -do "set NoQuitOnFinish 1;run -all;           coverage attribute -name TESTNAME -value subsys_base_test;           coverage save subsys_base_test.12345.ucdb;           quit -f" 
+# Start time: 05:26:28 on Dec 22,2025
+# //  Questa Sim-64
+# //  Version 2025.1_1 linux_x86_64 Feb 13 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.subsys_if(fast)
+# Loading work.subsys_cfg_pkg(fast)
+# Loading mtiUvm.uvm_pkg(fast)
+# Loading work.subsys_pkg(fast)
+# Loading work.subsys_env_pkg(fast)
+# Loading work.top_sv_unit(fast)
+# Loading mtiUvm.questa_uvm_pkg(fast)
+# Loading work.top(fast)
+# Loading work.subsys_if(fast__2)
+# Loading work.sub_sys(fast)
+# Loading /mnt/apps/public/COE/mg_apps/questa2025.1_1/questasim/uvm-1.1d/linux_x86_64/uvm_dpi.so
+# set NoQuitOnFinish 1
+# 1
+# run -all
+# ----------------------------------------------------------------
+# UVM-1.1d
+# (C) 2007-2013 Mentor Graphics Corporation
+# (C) 2007-2013 Cadence Design Systems, Inc.
+# (C) 2006-2013 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(277) @ 0: reporter [Questa UVM] QUESTA_UVM-1.2.3
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(278) @ 0: reporter [Questa UVM]  questa_uvm::init(+struct)
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(254) @ 0: reporter [Questa UVM] Add Phase
+# UVM_INFO @ 0: reporter [RNTST] Running test subsys_base_test...
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(23) @ 0: uvm_test_top.s_env.s_agent.m_driver [INFO] Build phase of Driver ran
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(339) @ 0: reporter [Questa UVM] End Of Elaboration
+# UVM_INFO verilog_src/uvm-1.1d/src/seq/uvm_sequencer_base.svh(1384) @ 0: uvm_test_top.s_env.s_agent.m_sqr [PHASESEQ] No default phase sequence for phase 'run'
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_base_sequence.svh(25) @ 0: uvm_test_top.s_env.s_agent.m_sqr@@base_seq [SEQ] about to start_item 0
+# UVM_INFO verilog_src/uvm-1.1d/src/seq/uvm_sequencer_base.svh(1384) @ 0: uvm_test_top.s_env.s_agent.m_sqr [PHASESEQ] No default phase sequence for phase 'pre_reset'
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1215) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.pre_reset' (id=172) PHASE READY TO END
+# UVM_INFO verilog_src/uvm-1.1d/src/seq/uvm_sequencer_base.svh(1384) @ 0: uvm_test_top.s_env.s_agent.m_sqr [PHASESEQ] No default phase sequence for phase 'reset'
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1215) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.reset' (id=184) PHASE READY TO END
+# UVM_INFO verilog_src/uvm-1.1d/src/seq/uvm_sequencer_base.svh(1384) @ 0: uvm_test_top.s_env.s_agent.m_sqr [PHASESEQ] No default phase sequence for phase 'post_reset'
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1215) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_reset' (id=196) PHASE READY TO END
+# UVM_INFO verilog_src/uvm-1.1d/src/seq/uvm_sequencer_base.svh(1384) @ 0: uvm_test_top.s_env.s_agent.m_sqr [PHASESEQ] No default phase sequence for phase 'pre_configure'
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1215) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.pre_configure' (id=208) PHASE READY TO END
+# UVM_INFO verilog_src/uvm-1.1d/src/seq/uvm_sequencer_base.svh(1384) @ 0: uvm_test_top.s_env.s_agent.m_sqr [PHASESEQ] No default phase sequence for phase 'configure'
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1215) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.configure' (id=220) PHASE READY TO END
+# UVM_INFO verilog_src/uvm-1.1d/src/seq/uvm_sequencer_base.svh(1384) @ 0: uvm_test_top.s_env.s_agent.m_sqr [PHASESEQ] No default phase sequence for phase 'post_configure'
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1215) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_configure' (id=232) PHASE READY TO END
+# UVM_INFO verilog_src/uvm-1.1d/src/seq/uvm_sequencer_base.svh(1384) @ 0: uvm_test_top.s_env.s_agent.m_sqr [PHASESEQ] No default phase sequence for phase 'pre_main'
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1215) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.pre_main' (id=244) PHASE READY TO END
+# UVM_INFO verilog_src/uvm-1.1d/src/seq/uvm_sequencer_base.svh(1384) @ 0: uvm_test_top.s_env.s_agent.m_sqr [PHASESEQ] No default phase sequence for phase 'main'
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1215) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.main' (id=256) PHASE READY TO END
+# UVM_INFO verilog_src/uvm-1.1d/src/seq/uvm_sequencer_base.svh(1384) @ 0: uvm_test_top.s_env.s_agent.m_sqr [PHASESEQ] No default phase sequence for phase 'post_main'
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1215) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_main' (id=268) PHASE READY TO END
+# UVM_INFO verilog_src/uvm-1.1d/src/seq/uvm_sequencer_base.svh(1384) @ 0: uvm_test_top.s_env.s_agent.m_sqr [PHASESEQ] No default phase sequence for phase 'pre_shutdown'
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1215) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.pre_shutdown' (id=280) PHASE READY TO END
+# UVM_INFO verilog_src/uvm-1.1d/src/seq/uvm_sequencer_base.svh(1384) @ 0: uvm_test_top.s_env.s_agent.m_sqr [PHASESEQ] No default phase sequence for phase 'shutdown'
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1215) @ 0: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.shutdown' (id=292) PHASE READY TO END
+# UVM_INFO verilog_src/uvm-1.1d/src/seq/uvm_sequencer_base.svh(1384) @ 0: uvm_test_top.s_env.s_agent.m_sqr [PHASESEQ] No default phase sequence for phase 'post_shutdown'
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(39) @ 11300: uvm_test_top.s_env.s_agent.m_driver [INFO] ENTER run phase, reset de-assert
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_base_sequence.svh(27) @ 11300: uvm_test_top.s_env.s_agent.m_sqr@@base_seq [SEQ] returned from start_item 0
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/environment_packages/subsys_env_pkg/src/subsys_scoreboard.svh(31) @ 11300: uvm_test_top.s_env.s_scbrd [SCBRD_DRV_TR] ------------------------------------------------------------------------------------------------------------------------------------
+# Name                           Type               Size  Value                                                                       
+# ------------------------------------------------------------------------------------------------------------------------------------
+# m_item_0                       uvm_sequence_item  -     @684                                                                        
+#   M                            integral           32    'hb                                                                         
+#   begin_time                   time               64    11300                                                                       
+#   depth                        int                32    'd2                                                                         
+#   parent sequence (name)       string             8     base_seq                                                                    
+#   parent sequence (full name)  string             41    uvm_test_top.s_env.s_agent.m_sqr.base_seq                                   
+#   sequencer                    string             32    uvm_test_top.s_env.s_agent.m_sqr                                            
+#   M                            integral           32    'd11                                                                        
+#   A                                               4     -                                                                           
+#     [0]                        string             76        -3     -6     -4     -4     1      0      7      3     -8     -2     -8 
+#     [1]                        string             76        -2     -1      0      3    -3      1      1      0     -7     -8      7 
+#     [2]                        string             76        -3      2      6     -1    -3     -1     -7      7      7      5     -4 
+#     [3]                        string             76         0      5     -3      4     6      4      3      0     -7      5     -6 
+#   B                                               11    -                                                                           
+#     [0]                        string             27         7      1      7      5                                                 
+#     [1]                        string             27         1      6      4      1                                                 
+#     [2]                        string             27        -5     -6      3     -4                                                 
+#     [3]                        string             27         3     -8     -3     -6                                                 
+#     [4]                        string             27        -7      0     -5     -7                                                 
+#     [5]                        string             27        -7     -1     -4     -5                                                 
+#     [6]                        string             27         6      0      0      6                                                 
+#     [7]                        string             27        -6      2      4     -4                                                 
+#     [8]                        string             27         7      4      5     -5                                                 
+#     [9]                        string             27        -5      7      1      1                                                 
+#     [10]                       string             27         1     -5      3      4                                                 
+#   C                                               4     -                                                                           
+#     [0]                        string             27       -56     17   -104     48                                                 
+#     [1]                        string             27        12    104    -38     48                                                 
+#     [2]                        string             27       -88     79     83   -121                                                 
+#     [3]                        string             27      -100     49    -95    -35                                                 
+# ------------------------------------------------------------------------------------------------------------------------------------
+# 
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 13000: uvm_test_top.s_env.s_agent.m_driver [DIN] 0 din=233658135
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_monitor.svh(32) @ 13000: uvm_test_top.s_env.s_agent.m_monitor [MON_PUSHA] ENTER run_phase,dassert
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 15000: uvm_test_top.s_env.s_agent.m_driver [DIN] 1 din=1392120929
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 17000: uvm_test_top.s_env.s_agent.m_driver [DIN] 2 din=3591160747
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 19000: uvm_test_top.s_env.s_agent.m_driver [DIN] 3 din=1329376643
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 21000: uvm_test_top.s_env.s_agent.m_driver [DIN] 4 din=1842453257
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 23000: uvm_test_top.s_env.s_agent.m_driver [DIN] 5 din=1326497017
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 25000: uvm_test_top.s_env.s_agent.m_driver [DIN] 6 din=957833222
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 27000: uvm_test_top.s_env.s_agent.m_driver [DIN] 7 din=117687338
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 29000: uvm_test_top.s_env.s_agent.m_driver [DIN] 8 din=2543367495
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 31000: uvm_test_top.s_env.s_agent.m_driver [DIN] 9 din=1435373947
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 33000: uvm_test_top.s_env.s_agent.m_driver [DIN] 10 din=2893562801
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(66) @ 35000: uvm_test_top.s_env.s_agent.m_driver [DRV_TR] ------------------------------------------------------------------------------------------------------------------------------------
+# Name                           Type               Size  Value                                                                       
+# ------------------------------------------------------------------------------------------------------------------------------------
+# m_item_0                       uvm_sequence_item  -     @684                                                                        
+#   M                            integral           32    'hb                                                                         
+#   begin_time                   time               64    11300                                                                       
+#   depth                        int                32    'd2                                                                         
+#   parent sequence (name)       string             8     base_seq                                                                    
+#   parent sequence (full name)  string             41    uvm_test_top.s_env.s_agent.m_sqr.base_seq                                   
+#   sequencer                    string             32    uvm_test_top.s_env.s_agent.m_sqr                                            
+#   M                            integral           32    'd11                                                                        
+#   A                                               4     -                                                                           
+#     [0]                        string             76        -3     -6     -4     -4     1      0      7      3     -8     -2     -8 
+#     [1]                        string             76        -2     -1      0      3    -3      1      1      0     -7     -8      7 
+#     [2]                        string             76        -3      2      6     -1    -3     -1     -7      7      7      5     -4 
+#     [3]                        string             76         0      5     -3      4     6      4      3      0     -7      5     -6 
+#   B                                               11    -                                                                           
+#     [0]                        string             27         7      1      7      5                                                 
+#     [1]                        string             27         1      6      4      1                                                 
+#     [2]                        string             27        -5     -6      3     -4                                                 
+#     [3]                        string             27         3     -8     -3     -6                                                 
+#     [4]                        string             27        -7      0     -5     -7                                                 
+#     [5]                        string             27        -7     -1     -4     -5                                                 
+#     [6]                        string             27         6      0      0      6                                                 
+#     [7]                        string             27        -6      2      4     -4                                                 
+#     [8]                        string             27         7      4      5     -5                                                 
+#     [9]                        string             27        -5      7      1      1                                                 
+#     [10]                       string             27         1     -5      3      4                                                 
+#   C                                               4     -                                                                           
+#     [0]                        string             27       -56     17   -104     48                                                 
+#     [1]                        string             27        12    104    -38     48                                                 
+#     [2]                        string             27       -88     79     83   -121                                                 
+#     [3]                        string             27      -100     49    -95    -35                                                 
+# ------------------------------------------------------------------------------------------------------------------------------------
+# 
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(67) @ 35000: uvm_test_top.s_env.s_agent.m_driver [INFO] before item_done 
+# --- [0]sequence_item ---
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_base_sequence.svh(25) @ 35000: uvm_test_top.s_env.s_agent.m_sqr@@base_seq [SEQ] about to start_item 1
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_base_sequence.svh(27) @ 35000: uvm_test_top.s_env.s_agent.m_sqr@@base_seq [SEQ] returned from start_item 1
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/environment_packages/subsys_env_pkg/src/subsys_scoreboard.svh(31) @ 35000: uvm_test_top.s_env.s_scbrd [SCBRD_DRV_TR] ------------------------------------------------------------------------------------------------------------------------------------
+# Name                           Type               Size  Value                                                                       
+# ------------------------------------------------------------------------------------------------------------------------------------
+# m_item_1                       uvm_sequence_item  -     @713                                                                        
+#   M                            integral           32    'hb                                                                         
+#   begin_time                   time               64    35000                                                                       
+#   depth                        int                32    'd2                                                                         
+#   parent sequence (name)       string             8     base_seq                                                                    
+#   parent sequence (full name)  string             41    uvm_test_top.s_env.s_agent.m_sqr.base_seq                                   
+#   sequencer                    string             32    uvm_test_top.s_env.s_agent.m_sqr                                            
+#   M                            integral           32    'd11                                                                        
+#   A                                               4     -                                                                           
+#     [0]                        string             76        -6      2      3     -4     1      1     -6     -7     -7     -6     -6 
+#     [1]                        string             76         4      2      6     -8     6      6      1     -8      3      3      2 
+#     [2]                        string             76         6      1      6      2    -4      2     -2      2     -7      6      0 
+#     [3]                        string             76        -5     -2      4      4    -1      5      1      1     -3      0     -8 
+#   B                                               11    -                                                                           
+#     [0]                        string             27        -3      2     -5      3                                                 
+#     [1]                        string             27         2      4     -3      2                                                 
+#     [2]                        string             27        -3     -4     -5      0                                                 
+#     [3]                        string             27        -5      0      0     -7                                                 
+#     [4]                        string             27         0      4     -3      4                                                 
+#     [5]                        string             27        -7      3     -8     -8                                                 
+#     [6]                        string             27        -8      5     -7      0                                                 
+#     [7]                        string             27        -5      4      7      6                                                 
+#     [8]                        string             27        -2      3      6     -2                                                 
+#     [9]                        string             27        -1     -7     -2      4                                                 
+#     [10]                       string             27         3      6     -1     -8                                                 
+#   C                                               4     -                                                                           
+#     [0]                        string             27       111    -82    -33      6                                                 
+#     [1]                        string             27         1      7     81    -10                                                 
+#     [2]                        string             27       -44    -83    -93     24                                                 
+#     [3]                        string             27       -87    -71    -36    -15                                                 
+# ------------------------------------------------------------------------------------------------------------------------------------
+# 
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 37000: uvm_test_top.s_env.s_agent.m_driver [DIN] 0 din=3058318125
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 39000: uvm_test_top.s_env.s_agent.m_driver [DIN] 1 din=3777113410
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 41000: uvm_test_top.s_env.s_agent.m_driver [DIN] 2 din=1180896205
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 43000: uvm_test_top.s_env.s_agent.m_driver [DIN] 3 din=1116508171
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 45000: uvm_test_top.s_env.s_agent.m_driver [DIN] 4 din=4234235200
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 47000: uvm_test_top.s_env.s_agent.m_driver [DIN] 5 din=1382123577
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 49000: uvm_test_top.s_env.s_agent.m_driver [DIN] 6 din=505022808
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 51000: uvm_test_top.s_env.s_agent.m_driver [DIN] 7 din=310994763
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 53000: uvm_test_top.s_env.s_agent.m_driver [DIN] 8 din=3644450366
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 55000: uvm_test_top.s_env.s_agent.m_driver [DIN] 9 din=104484511
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(61) @ 57000: uvm_test_top.s_env.s_agent.m_driver [DIN] 10 din=2150272867
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(66) @ 59000: uvm_test_top.s_env.s_agent.m_driver [DRV_TR] ------------------------------------------------------------------------------------------------------------------------------------
+# Name                           Type               Size  Value                                                                       
+# ------------------------------------------------------------------------------------------------------------------------------------
+# m_item_1                       uvm_sequence_item  -     @713                                                                        
+#   M                            integral           32    'hb                                                                         
+#   begin_time                   time               64    35000                                                                       
+#   depth                        int                32    'd2                                                                         
+#   parent sequence (name)       string             8     base_seq                                                                    
+#   parent sequence (full name)  string             41    uvm_test_top.s_env.s_agent.m_sqr.base_seq                                   
+#   sequencer                    string             32    uvm_test_top.s_env.s_agent.m_sqr                                            
+#   M                            integral           32    'd11                                                                        
+#   A                                               4     -                                                                           
+#     [0]                        string             76        -6      2      3     -4     1      1     -6     -7     -7     -6     -6 
+#     [1]                        string             76         4      2      6     -8     6      6      1     -8      3      3      2 
+#     [2]                        string             76         6      1      6      2    -4      2     -2      2     -7      6      0 
+#     [3]                        string             76        -5     -2      4      4    -1      5      1      1     -3      0     -8 
+#   B                                               11    -                                                                           
+#     [0]                        string             27        -3      2     -5      3                                                 
+#     [1]                        string             27         2      4     -3      2                                                 
+#     [2]                        string             27        -3     -4     -5      0                                                 
+#     [3]                        string             27        -5      0      0     -7                                                 
+#     [4]                        string             27         0      4     -3      4                                                 
+#     [5]                        string             27        -7      3     -8     -8                                                 
+#     [6]                        string             27        -8      5     -7      0                                                 
+#     [7]                        string             27        -5      4      7      6                                                 
+#     [8]                        string             27        -2      3      6     -2                                                 
+#     [9]                        string             27        -1     -7     -2      4                                                 
+#     [10]                       string             27         3      6     -1     -8                                                 
+#   C                                               4     -                                                                           
+#     [0]                        string             27       111    -82    -33      6                                                 
+#     [1]                        string             27         1      7     81    -10                                                 
+#     [2]                        string             27       -44    -83    -93     24                                                 
+#     [3]                        string             27       -87    -71    -36    -15                                                 
+# ------------------------------------------------------------------------------------------------------------------------------------
+# 
+# UVM_INFO /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/interface_packages/subsys_pkg/src/subsys_driver.svh(67) @ 59000: uvm_test_top.s_env.s_agent.m_driver [INFO] before item_done 
+# --- [1]sequence_item ---
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_objection.svh(1243) @ 99000: reporter [TEST_DONE] All end-of-test objections have been dropped. Calling stop tasks
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_objection.svh(1267) @ 99000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1199) @ 99000: reporter [PH/TRC/EXE/ALLDROP] Phase 'common.run' (id=93) PHASE EXIT ALL_DROPPED
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1215) @ 99000: reporter [PH_READY_TO_END] Phase 'common.run' (id=93) PHASE READY TO END
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_phase.svh(1215) @ 99000: reporter [PH_READY_TO_END] Phase 'uvm.uvm_sched.post_shutdown' (id=304) PHASE READY TO END
+# UVM_ERROR /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/environment_packages/subsys_env_pkg/src/subsys_scoreboard.svh(43) @ 99000: uvm_test_top.s_env.s_scbrd [subsys_scoreboard] monitor item num 0 mismatch driver item number 8
+# UVM_ERROR /home/ywang337/UVM/systolic/project_benches/subsys/sim/../../../verification_ip/environment_packages/subsys_env_pkg/src/subsys_scoreboard.svh(49) @ 99000: uvm_test_top.s_env.s_scbrd [subsys_scoreboard] monitor received 0 dout, driver received 22. Mismatch!!!
+# 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :   69
+# UVM_WARNING :    0
+# UVM_ERROR :    2
+# UVM_FATAL :    0
+# ** Report counts by id
+# [DIN]    22
+# [DRV_TR]     2
+# [INFO]     4
+# [MON_PUSHA]     1
+# [PH/TRC/EXE/ALLDROP]     1
+# [PHASESEQ]    13
+# [PH_READY_TO_END]    13
+# [Questa UVM]     4
+# [RNTST]     1
+# [SCBRD_DRV_TR]     2
+# [SEQ]     4
+# [TEST_DONE]     2
+# [subsys_scoreboard]     2
+# ** Note: $finish    : /mnt/apps/public/COE/mg_apps/questa2025.1_1/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
+#    Time: 990 ns  Iteration: 53  Instance: /top
+# 1
+# Break in Task uvm_pkg/uvm_root::run_test at /mnt/apps/public/COE/mg_apps/questa2025.1_1/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh line 430
+# Stopped at /mnt/apps/public/COE/mg_apps/questa2025.1_1/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh line 430
+#            coverage attribute -name TESTNAME -value subsys_base_test
+#            coverage save subsys_base_test.12345.ucdb
+#            quit -f
+# End time: 05:26:30 on Dec 22,2025, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0
